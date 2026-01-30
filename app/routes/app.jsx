@@ -5,6 +5,7 @@ import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
 import Pricing from "./app.pricing";
 import { authenticate, ANNUAL_PLAN } from "../shopify.server";
 import { json } from "@remix-run/node";
+import { Text } from "@shopify/polaris";
 
 export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
 
@@ -39,8 +40,7 @@ export default function App() {
 
   return (
     <AppProvider isEmbeddedApp apiKey={apiKey}>
-
-      Welcome to jom einvoice app!
+      <Text alignment="center" variant="headingMd">Welcome to jom einvoice app!</Text>
       <Pricing />
       {/* <Outlet /> */}
     </AppProvider>

@@ -26,7 +26,7 @@ export const loader = async ({ request }) => {
       isTest: process.env.TEST_MODE === 'true',
       // returnUrl: `https://admin.shopify.com/store/${myShop}/apps/${process.env.APP_NAME}/app`,
       // returnUrl: `https://7d61ca2ac450.ngrok-free.app/integrations/auth/shopify?shop=${myShop}.myshopify.com`,
-      returnUrl: `https://9110f72128b0.ngrok-free.app/integrations/auth/shopify?shop=${myShop}.myshopify.com`,
+      returnUrl: `${process.env.LARAVEL_APP_URL || process.env.HOST}/integrations/auth/shopify?shop=${myShop}.myshopify.com`,
     }),
   });
 };

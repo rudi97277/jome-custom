@@ -1,9 +1,9 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "5ac0fabb3b26fdf60e41d8e36a3e8ac4"
+name = "Jom eInvoice app"
 application_url = "https://shopify-fawn-zeta.vercel.app"
 embedded = true
-name = "Jom eInvoice app"
 handle = "jom-einvoice-app"
 
 [build]
@@ -14,20 +14,28 @@ api_version = "2026-01"
 
   [[webhooks.subscriptions]]
   topics = [
+  "refunds/create",
   "app_subscriptions/update",
   "app/uninstalled",
-  "orders/paid",
-  "refunds/create"
+  "orders/paid"
 ]
-  compliance_topics = [ "customers/redact", "customers/data_request", "shop/redact" ]
   uri = "https://sme.jomeinvoice.my/api/shopify/webhook"
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "write_products, read_orders"
+scopes = "read_orders,write_products"
+optional_scopes = [ ]
+use_legacy_install_flow = false
 
 [auth]
-redirect_urls = ["https://sme.jomeinvoice.my/integrations/auth/shopify", "https://sme.jomeinvoice.my/shopify/callback","https://7d61ca2ac450.ngrok-free.app/integrations/auth/shopify", "https://7d61ca2ac450.ngrok-free.app/shopify/callback", "https://worst-hotel-laser-figures.trycloudflare.com/auth/callback", "https://worst-hotel-laser-figures.trycloudflare.com/auth/shopify/callback", "https://worst-hotel-laser-figures.trycloudflare.com/api/auth/callback"]
+redirect_urls = [
+  "https://sme.jomeinvoice.my/integrations/auth/shopify",
+  "https://sme.jomeinvoice.my/shopify/callback",
+  "https://sme-uat.jomeinvoice.my/integrations/auth/shopify",
+  "https://unbewitchingly-respectful-marta.ngrok-free.dev/integrations/auth/shopify",
+  "https://unbewitchingly-respectful-marta.ngrok-free.dev/shopify/callback"
+]
 
-[pos]   
+[pos]
 embedded = false
