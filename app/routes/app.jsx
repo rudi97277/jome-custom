@@ -4,33 +4,34 @@ import { AppProvider } from "@shopify/shopify-app-remix/react";
 import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
 import Pricing from "./app.pricing";
 import { authenticate, ANNUAL_PLAN } from "../shopify.server";
+import { json } from "@remix-run/node";
 
 export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
 
 export const loader = async ({ request }) => {
-        // Log at the beginning to verify function execution
-        console.log('Loader function started');
+  // Log at the beginning to verify function execution
+  console.log('Loader function started');
 
-        const { billing } = await authenticate.admin(request);
-        console.log('Authentication successful');
+  const { billing } = await authenticate.admin(request);
+  console.log('Authentication successful');
 
-        const billingCheck = await billing.check({
-            plans: [ANNUAL_PLAN],
-            isTest: process.env.TEST_MODE === 'true',
-            onFailure: () => {
-                console.log('Billing check failed');
-                throw new Error('No subscription found');
-            },
-        });
+  const billingCheck = await billing.check({
+    plans: [ANNUAL_PLAN],
+    isTest: process.env.TEST_MODE === 'true',
+    onFailure: () => {
+      console.log('Billing check failed');
+      throw new Error('No subscription found');
+    },
+  });
 
-        console.log('Billing check passed:', billingCheck);
+  console.log('Billing check passed:', billingCheck);
 
-        const subscription = billingCheck.appSubscriptions[0];
+  const subscription = billingCheck.appSubscriptions[0];
 
-        // console.log(`Shop is on ${subscription?.name} (id ${subscription.id})`);
+  // console.log(`Shop is on ${subscription?.name} (id ${subscription.id})`);
 
 
-  return Response.json({ apiKey: process.env.SHOPIFY_API_KEY || "", billing, plan: subscription });
+  return json({ apiKey: process.env.SHOPIFY_API_KEY || "", billing, plan: subscription });
 };
 
 export default function App() {

@@ -12,6 +12,7 @@ import {
   ExceptionList,
   Button
 } from "@shopify/polaris";
+import { json } from "@remix-run/node";
 
 export async function loader({ request }) {
   try {
@@ -36,11 +37,11 @@ export async function loader({ request }) {
 
     console.log(`Shop is on ${subscription.name} (id ${subscription.id})`);
 
-    return Response.json({ billing, plan: subscription });
+    return json({ billing, plan: subscription });
   }
   catch (error) {
     console.log('Error in billingCheck', error);
-    return Response({ billing, plan: { name: "Free" } });
+    return json({ billing, plan: { name: "Free" } });
   }
 }
 
