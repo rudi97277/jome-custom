@@ -7,7 +7,7 @@ embedded = true
 handle = "jom-einvoice-app"
 
 [build]
-automatically_update_urls_on_dev = true
+automatically_update_urls_on_dev = false
 
 [webhooks]
 api_version = "2026-01"
@@ -33,6 +33,7 @@ redirect_urls = [
   "https://sme.jomeinvoice.my/integrations/auth/shopify",
   "https://sme.jomeinvoice.my/shopify/callback",
   "https://sme-uat.jomeinvoice.my/integrations/auth/shopify",
+  "https://sme-uat.jomeinvoice.my/shopify/callback",
   "https://unbewitchingly-respectful-marta.ngrok-free.dev/integrations/auth/shopify",
   "https://unbewitchingly-respectful-marta.ngrok-free.dev/shopify/callback"
 ]

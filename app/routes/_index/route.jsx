@@ -19,9 +19,9 @@ export default function App() {
   return (
     <div className={styles.index}>
       <div className={styles.content}>
-        <h1 className={styles.heading}>A short heading about [your app]</h1>
+        <h1 className={styles.heading}>Jom eInvoice - Malaysia's Top e-Invoicing Solution</h1>
         <p className={styles.text}>
-          A tagline about [your app] that describes your value proposition.
+          LHDN-Compliant, Seamless Integration for SMEs & Enterprises.
         </p>
         {showForm && (
           <Form className={styles.form} method="post" action="/auth/login">
@@ -37,16 +37,13 @@ export default function App() {
         )}
         <ul className={styles.list}>
           <li>
-            <strong>Product feature</strong>. Some detail about your feature and
-            its benefit to your customer.
+            <strong>Seamless Integration</strong>. Connect your POS, ERP (SAP, Oracle, Microsoft Dynamics), or eCommerce platform (Shopify, WooCommerce).
           </li>
           <li>
-            <strong>Product feature</strong>. Some detail about your feature and
-            its benefit to your customer.
+            <strong>LHDN Compliance</strong>. Auto-TIN Verification and One-Click Submission to LHDN MyInvois.
           </li>
           <li>
-            <strong>Product feature</strong>. Some detail about your feature and
-            its benefit to your customer.
+            <strong>Comprehensive Management</strong>. Monitor and manage invoices from a real-time dashboard.
           </li>
         </ul>
       </div>
