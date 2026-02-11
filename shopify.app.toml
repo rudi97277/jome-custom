@@ -15,7 +15,6 @@ api_version = "2026-01"
   [[webhooks.subscriptions]]
   topics = [
   "refunds/create",
-  "app_subscriptions/update",
   "app/uninstalled",
   "orders/paid"
 ]

@@ -4,13 +4,10 @@ import {
   DeliveryMethod,
   shopifyApp,
   LATEST_API_VERSION,
-  BillingInterval,
 } from "@shopify/shopify-app-remix/server";
 import { PrismaSessionStorage } from "@shopify/shopify-app-session-storage-prisma";
 import { restResources } from "@shopify/shopify-api/rest/admin/2025-01";
 import prisma from "./db.server";
-
-export const ANNUAL_PLAN = 'Annual subscription';
 
 const shopify = shopifyApp({
   apiKey: process.env.SHOPIFY_API_KEY,
@@ -23,13 +20,6 @@ const shopify = shopifyApp({
   distribution: AppDistribution.AppStore,
   restResources,
   isEmbeddedApp: true,
-  billing: {
-    [ANNUAL_PLAN]: {
-      amount: 20,
-      currencyCode: 'USD',
-      interval: BillingInterval.Annual,
-    },
-  },
   webhooks: {
     APP_UNINSTALLED: {
       deliveryMethod: DeliveryMethod.Http,
