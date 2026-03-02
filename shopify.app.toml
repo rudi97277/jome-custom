@@ -1,10 +1,10 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "5ac0fabb3b26fdf60e41d8e36a3e8ac4"
+client_id = "dc83a98dd8734602a4e1c668a8cc2c8c"
 name = "Jom eInvoice app"
-application_url = "https://shopify-fawn-zeta.vercel.app"
+application_url = "https://jome-custom.vercel.app"
 embedded = true
-handle = "jom-einvoice-app"
+handle = "jom-einvoice-custom-app-test-2"
 
 [build]
 automatically_update_urls_on_dev = false
